@@ -437,6 +437,21 @@
       color: var(--on-surface);
     }
 
+    .status-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-xs);
+      max-width: 100%;
+    }
+
+    .refresh-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: right;
+      line-height: 1.4;
+    }
+
     .identity-meta-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -721,6 +736,12 @@
       .identity-meta-grid {
         grid-template-columns: minmax(0, 1fr);
       }
+      .status-col {
+        align-items: flex-start;
+      }
+      .refresh-hint {
+        text-align: left;
+      }
       .week-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -741,12 +762,12 @@
     <header class="site-header">
       <div class="meta-strip">
         <span class="label-mono label-ascii">115-1 ACADEMIC YEAR · FRIDAY</span>
-        <span class="tag-pill">統計區間：9/18 至 12/4</span>
+        <span class="tag-pill">統計區間：9/18 至 12/18</span>
         <span class="tag-pill tag-neutral">單筆學號隱私查詢</span>
       </div>
       <h1 class="headline">化學 <strong>個人平時加分查詢系統</strong></h1>
       <p class="header-subtitle">
-        輸入個人學號即可查詢對應之班級、姓名、9/18 至 12/4 期間加扣分明細與目前總小計。為避免全班成績公開曝光，本系統僅供單筆學號精確查詢。
+        輸入個人學號即可查詢對應之班級、姓名、9/18 至 12/18 期間加扣分明細與目前總小計。為避免全班成績公開曝光，本系統僅供單筆學號精確查詢。
       </p>
     </header>
 
@@ -815,7 +836,7 @@
         <div class="layer guide-step">
           <span class="step-num">02 / BREAKDOWN</span>
           <strong>檢視各次加扣分與總小計</strong>
-          <span class="label-mono">畫面將顯示您的班級、姓名、9/18 至 12/4 各次實際加扣分日期與分數，以及目前加扣分總小計。</span>
+          <span class="label-mono">畫面將顯示您的班級、姓名、9/18 至 12/18 各次實際加扣分日期與分數，以及目前加扣分總小計。</span>
         </div>
         <div class="layer guide-step">
           <span class="step-num">03 / PRIVACY</span>
@@ -836,7 +857,10 @@
               <span class="label-mono label-ascii">STUDENT PROFILE · 個人資料</span>
               <h2 class="student-name" id="res-name">—</h2>
             </div>
-            <span class="tag-pill" id="res-status-tag">已核對截至 12/4</span>
+            <div class="status-col">
+              <span class="tag-pill" id="res-status-tag">已核對截至 12/18</span>
+              <span class="refresh-hint">如果看到的不是最新資料，請重新整理頁面</span>
+            </div>
           </div>
 
           <div class="identity-meta-grid">
@@ -850,7 +874,7 @@
             </div>
             <div class="meta-item">
               <span class="label-mono">統計週期</span>
-              <span class="meta-val">9/18–12/4</span>
+              <span class="meta-val">9/18–12/18</span>
             </div>
           </div>
         </div>
@@ -876,7 +900,7 @@
           <div class="section-head">
             <div>
               <h2 class="section-title" id="table-heading">加扣分明細清單</h2>
-              <span class="label-mono">依 115-1 截至 12/4 統計表排序</span>
+              <span class="label-mono">依 115-1 截至 12/18 統計表排序</span>
             </div>
           </div>
 
@@ -894,7 +918,7 @@
               </tbody>
               <tfoot>
                 <tr>
-                  <td>加扣分總小計（9/18–12/4）</td>
+                  <td>加扣分總小計（9/18–12/18）</td>
                   <td class="num" id="tfoot-count">—</td>
                   <td class="num" id="tfoot-total">0 分</td>
                 </tr>
@@ -926,7 +950,7 @@
       <div class="section-head">
         <div>
           <h2 class="section-title" id="schedule-heading">115-1 學期週次與統計範圍參考</h2>
-          <span class="label-mono">依課程統計表標註（9/18–12/4 已統計；12/11–1/15 尚未統計）</span>
+          <span class="label-mono">依課程統計表標註（9/18–12/18 已統計；12/25–1/15 尚未統計）</span>
         </div>
       </div>
 
@@ -937,7 +961,7 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-      <span>資料來源：《115-1化學_二會資一_平時分數統計至1204》課程統計表</span>
+      <span>資料來源：《115-1化學_二會資一_平時分數統計至1218》課程統計表</span>
       <span>如有分數疑義，請核對 ZUVIO 歷次加扣分公告並請聯繫老師更正(line ID：yangws99)</span>
     </footer>
   </div>
@@ -948,65 +972,65 @@
     const STUDENTS = [
       { id: `51102101`, cls: `五企1`, name: `酈以信`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
       { id: `51102137`, cls: `五企1`, name: `莊函璇`, dates: [`10/2`, `11/6`], entries: [0.5, 0.5], total: 1 },
-      { id: `51102146`, cls: `五企1`, name: `黃靖雯`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 0.5], total: 2 },
-      { id: `51102162`, cls: `五企1`, name: `蔡念竺`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
-      { id: `51111103`, cls: `五會資1`, name: `林芯柔`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
+      { id: `51102146`, cls: `五企1`, name: `黃靖雯`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 0.5, 1.5], total: 3.5 },
+      { id: `51102162`, cls: `五企1`, name: `蔡念竺`, dates: [`10/2`, `10/16`, `12/18`], entries: [0.5, 1, -1], total: 0.5 },
+      { id: `51111103`, cls: `五會資1`, name: `林芯柔`, dates: [`10/2`, `10/16`, `12/18`], entries: [0.5, 1, 1.5], total: 3 },
       { id: `51111114`, cls: `五會資1`, name: `盧蔚瀅`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
-      { id: `51111116`, cls: `五會資1`, name: `蕭丞妘`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 0.5], total: 2 },
-      { id: `51111118`, cls: `五會資1`, name: `廖妍婷`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 1.5], total: 3 },
+      { id: `51111116`, cls: `五會資1`, name: `蕭丞妘`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 0.5, 1.5], total: 3.5 },
+      { id: `51111118`, cls: `五會資1`, name: `廖妍婷`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 1.5, 1.5], total: 4.5 },
       { id: `51111127`, cls: `五會資1`, name: `蔣瑋柏`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
-      { id: `51208104`, cls: `四英1`, name: `王詠誠`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 0.5], total: 2 },
-      { id: `51208107`, cls: `四英1`, name: `郭秦安`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 0.5], total: 2 },
-      { id: `51208142`, cls: `四英1`, name: `陳睿軒`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, -1], total: 0.5 },
-      { id: `51208157`, cls: `四英1`, name: `王品淳`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 2], total: 3.5 },
-      { id: `51211123`, cls: `四會資1`, name: `張郁琦`, dates: [`10/2`, `12/4`], entries: [0.5, 1], total: 1.5 },
-      { id: `51211134`, cls: `四會資1`, name: `黃家竩`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, -1], total: 0.5 },
-      { id: `51311112`, cls: `二會資1`, name: `蔡欣霓`, dates: [`10/2`, `11/13`], entries: [0.5, 0.5], total: 1 },
+      { id: `51208104`, cls: `四英1`, name: `王詠誠`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 0.5, 1.5], total: 3.5 },
+      { id: `51208107`, cls: `四英1`, name: `郭秦安`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 0.5, 1.5], total: 3.5 },
+      { id: `51208142`, cls: `四英1`, name: `陳睿軒`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, -1, -1], total: -0.5 },
+      { id: `51208157`, cls: `四英1`, name: `王品淳`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 2, 1.5], total: 5 },
+      { id: `51211123`, cls: `四會資1`, name: `張郁琦`, dates: [`10/2`, `12/4`, `12/18`], entries: [0.5, 1, 1.5], total: 3 },
+      { id: `51211134`, cls: `四會資1`, name: `黃家竩`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, -1, 1.5], total: 2 },
+      { id: `51311112`, cls: `二會資1`, name: `蔡欣霓`, dates: [`10/2`, `11/13`, `12/18`], entries: [0.5, 0.5, 1], total: 2 },
       { id: `51411101`, cls: `二會資1`, name: `陳乙瑩`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
-      { id: `51411102`, cls: `二會資1`, name: `潘芊君`, dates: [`10/2`, `11/13`, `12/4`], entries: [0.5, 1.5, 0.5], total: 2.5 },
-      { id: `51411103`, cls: `二會資1`, name: `陳栢薰`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 1.5], total: 3 },
+      { id: `51411102`, cls: `二會資1`, name: `潘芊君`, dates: [`10/2`, `11/13`, `12/4`, `12/18`], entries: [0.5, 1.5, 0.5, 1.5], total: 4 },
+      { id: `51411103`, cls: `二會資1`, name: `陳栢薰`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 1.5, 1.5], total: 4.5 },
       { id: `51411104`, cls: `二會資1`, name: `王冠琳`, dates: [`10/2`, `11/13`], entries: [0.5, 1.5], total: 2 },
-      { id: `51411105`, cls: `二會資1`, name: `陳宜如`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 1.5], total: 3 },
-      { id: `51411106`, cls: `二會資1`, name: `陳映彤`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
-      { id: `51411107`, cls: `二會資1`, name: `錢瑞竺`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 1.5], total: 3 },
-      { id: `51411108`, cls: `二會資1`, name: `張芯瑜`, dates: [`10/2`, `10/16`, `11/6`, `11/13`], entries: [0.5, 1, 1.5, 2], total: 5 },
-      { id: `51411109`, cls: `二會資1`, name: `羅又綺`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
-      { id: `51411110`, cls: `二會資1`, name: `黃品璇`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
-      { id: `51411111`, cls: `二會資1`, name: `王湘惠`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
-      { id: `51411112`, cls: `二會資1`, name: `周子昀`, dates: [`10/2`, `10/16`, `11/6`], entries: [0.5, 1, 1], total: 2.5 },
+      { id: `51411105`, cls: `二會資1`, name: `陳宜如`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 1.5, 1.5], total: 4.5 },
+      { id: `51411106`, cls: `二會資1`, name: `陳映彤`, dates: [`10/2`, `10/16`, `12/18`], entries: [0.5, 1, 1.5], total: 3 },
+      { id: `51411107`, cls: `二會資1`, name: `錢瑞竺`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 1.5, 1.5], total: 4.5 },
+      { id: `51411108`, cls: `二會資1`, name: `張芯瑜`, dates: [`10/2`, `10/16`, `11/6`, `11/13`, `12/18`], entries: [0.5, 1, 1.5, 2, 1.5], total: 6.5 },
+      { id: `51411109`, cls: `二會資1`, name: `羅又綺`, dates: [`10/2`, `10/16`, `12/18`], entries: [0.5, 1, 1], total: 2.5 },
+      { id: `51411110`, cls: `二會資1`, name: `黃品璇`, dates: [`10/2`, `10/16`, `12/18`], entries: [0.5, 1, 1], total: 2.5 },
+      { id: `51411111`, cls: `二會資1`, name: `王湘惠`, dates: [`10/2`, `10/16`, `12/18`], entries: [0.5, 1, 1.5], total: 3 },
+      { id: `51411112`, cls: `二會資1`, name: `周子昀`, dates: [`10/2`, `10/16`, `11/6`, `12/18`], entries: [0.5, 1, 1, 1.5], total: 4 },
       { id: `51411113`, cls: `二會資1`, name: `王奕涵`, dates: [`9/18`, `10/2`], entries: [0.5, 0.5], total: 1 },
-      { id: `51411114`, cls: `二會資1`, name: `陳霈臻`, dates: [`11/13`], entries: [-1], total: -1 },
-      { id: `51411115`, cls: `二會資1`, name: `溫紫軒`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
-      { id: `51411116`, cls: `二會資1`, name: `許珈瑄`, dates: [`10/2`, `11/13`], entries: [0.5, 0.5], total: 1 },
-      { id: `51411117`, cls: `二會資1`, name: `陳畇蓁`, dates: [`10/2`, `11/13`, `12/4`], entries: [0.5, 0.5, 1], total: 2 },
+      { id: `51411114`, cls: `二會資1`, name: `陳霈臻`, dates: [`11/13`, `12/18`], entries: [-1, 1.5], total: 0.5 },
+      { id: `51411115`, cls: `二會資1`, name: `溫紫軒`, dates: [`10/2`, `10/16`, `12/18`], entries: [0.5, 1, 1], total: 2.5 },
+      { id: `51411116`, cls: `二會資1`, name: `許珈瑄`, dates: [`10/2`, `11/13`, `12/18`], entries: [0.5, 0.5, 1.5], total: 2.5 },
+      { id: `51411117`, cls: `二會資1`, name: `陳畇蓁`, dates: [`10/2`, `11/13`, `12/4`, `12/18`], entries: [0.5, 0.5, 1, 1.5], total: 3.5 },
       { id: `51411118`, cls: `二會資1`, name: `趙宥閔`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
-      { id: `51411119`, cls: `二會資1`, name: `林睿瑜`, dates: [`9/18`], entries: [1], total: 1 },
-      { id: `51411120`, cls: `二會資1`, name: `鄒采穎`, dates: [`9/18`, `10/2`, `10/16`, `11/13`], entries: [0.5, 0.5, 1, 1.5], total: 3.5 },
-      { id: `51411121`, cls: `二會資1`, name: `姚宇潔`, dates: [`10/2`, `10/16`], entries: [0.5, 1], total: 1.5 },
-      { id: `51411122`, cls: `二會資1`, name: `林煥宸`, dates: [`10/2`, `11/13`], entries: [0.5, 0.5], total: 1 },
+      { id: `51411119`, cls: `二會資1`, name: `林睿瑜`, dates: [`9/18`, `12/18`], entries: [1, -1], total: 0 },
+      { id: `51411120`, cls: `二會資1`, name: `鄒采穎`, dates: [`9/18`, `10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 0.5, 1, 1.5, -1], total: 2.5 },
+      { id: `51411121`, cls: `二會資1`, name: `姚宇潔`, dates: [`10/2`, `10/16`, `12/18`], entries: [0.5, 1, 1], total: 2.5 },
+      { id: `51411122`, cls: `二會資1`, name: `林煥宸`, dates: [`10/2`, `11/13`, `12/18`], entries: [0.5, 0.5, -1], total: 0 },
       { id: `51411123`, cls: `二會資1`, name: `吳玥儀`, dates: [`10/2`, `11/13`], entries: [0.5, 1], total: 1.5 },
-      { id: `51411124`, cls: `二會資1`, name: `林知妍`, dates: [`11/13`], entries: [-1], total: -1 },
-      { id: `51411125`, cls: `二會資1`, name: `游沛亞`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 1], total: 2.5 },
-      { id: `51411126`, cls: `二會資1`, name: `黃優莉`, dates: [], entries: [], total: 0 },
-      { id: `51411127`, cls: `二會資1`, name: `徐詩婷`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 2, 1.5], total: 4 },
+      { id: `51411124`, cls: `二會資1`, name: `林知妍`, dates: [`11/13`, `12/18`], entries: [-1, -1], total: -2 },
+      { id: `51411125`, cls: `二會資1`, name: `游沛亞`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 1, 1.5], total: 4 },
+      { id: `51411126`, cls: `二會資1`, name: `黃優莉`, dates: [`12/18`], entries: [-1], total: -1 },
+      { id: `51411127`, cls: `二會資1`, name: `徐詩婷`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 2, 1.5, 1.5], total: 5.5 },
       { id: `51411128`, cls: `二會資1`, name: `賴竽澄`, dates: [`9/18`, `10/2`], entries: [0.5, 0.5], total: 1 },
-      { id: `51411129`, cls: `二會資1`, name: `吳若菡`, dates: [`10/2`, `10/16`, `11/6`, `11/13`], entries: [0.5, 1, 1.5, 1.5], total: 4.5 },
-      { id: `51411130`, cls: `二會資1`, name: `楊予彤`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 1.5], total: 3 },
-      { id: `51411131`, cls: `二會資1`, name: `陳翊忻`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 1.5], total: 3 },
+      { id: `51411129`, cls: `二會資1`, name: `吳若菡`, dates: [`10/2`, `10/16`, `11/6`, `11/13`, `12/18`], entries: [0.5, 1, 1.5, 1.5, 1.5], total: 6 },
+      { id: `51411130`, cls: `二會資1`, name: `楊予彤`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 1.5, 1], total: 4 },
+      { id: `51411131`, cls: `二會資1`, name: `陳翊忻`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 1.5, 1.5], total: 4.5 },
       { id: `51411133`, cls: `二會資1`, name: `王秭唯`, dates: [`10/2`], entries: [0.5], total: 0.5 },
       { id: `51411134`, cls: `二會資1`, name: `林芯瑩`, dates: [`11/13`], entries: [1.5], total: 1.5 },
       { id: `51411135`, cls: `二會資1`, name: `陳奕勛`, dates: [`10/2`, `11/13`], entries: [0.5, 0.5], total: 1 },
       { id: `51411136`, cls: `二會資1`, name: `許芳睿`, dates: [`10/2`], entries: [0.5], total: 0.5 },
-      { id: `51411137`, cls: `二會資1`, name: `劉子綺`, dates: [`11/13`], entries: [-1], total: -1 },
-      { id: `51411138`, cls: `二會資1`, name: `余婕昕`, dates: [`11/13`], entries: [-1], total: -1 },
-      { id: `51411139`, cls: `二會資1`, name: `蔡沛彤`, dates: [`10/2`, `10/16`, `11/13`], entries: [0.5, 1, 1], total: 2.5 },
-      { id: `51411140`, cls: `二會資1`, name: `連珈儀`, dates: [`10/2`, `10/16`, `11/13`, `12/4`], entries: [0.5, 1, 1, 1], total: 3.5 },
+      { id: `51411137`, cls: `二會資1`, name: `劉子綺`, dates: [`11/13`, `12/18`], entries: [-1, -1], total: -2 },
+      { id: `51411138`, cls: `二會資1`, name: `余婕昕`, dates: [`11/13`, `12/18`], entries: [-1, -1], total: -2 },
+      { id: `51411139`, cls: `二會資1`, name: `蔡沛彤`, dates: [`10/2`, `10/16`, `11/13`, `12/18`], entries: [0.5, 1, 1, 1.5], total: 4 },
+      { id: `51411140`, cls: `二會資1`, name: `連珈儀`, dates: [`10/2`, `10/16`, `11/13`, `12/4`, `12/18`, `1/15`], entries: [0.5, 1, 1, 1, 2, 3], total: 8.5 },
       { id: `51411141`, cls: `二會資1`, name: `莊沛穎`, dates: [`10/2`, `10/16`, `11/13`, `12/4`], entries: [0.5, 1, 0.5, 0.5], total: 2.5 },
       { id: `51411142`, cls: `二會資1`, name: `張有志`, dates: [`10/2`, `11/13`, `12/4`], entries: [0.5, 1, 0.5], total: 2 },
-      { id: `51411143`, cls: `二會資1`, name: `簡亨諭`, dates: [`10/2`, `11/13`], entries: [0.5, -1], total: -0.5 },
-      { id: `51411144`, cls: `二會資1`, name: `黃玟妤`, dates: [`10/2`, `11/13`], entries: [0.5, -1], total: -0.5 },
-      { id: `51411145`, cls: `二會資1`, name: `白香盈`, dates: [], entries: [], total: 0 },
-      { id: `51411146`, cls: `二會資1`, name: `洪霈璇`, dates: [`11/13`], entries: [0.5], total: 0.5 }
+      { id: `51411143`, cls: `二會資1`, name: `簡亨諭`, dates: [`10/2`, `11/13`, `12/18`], entries: [0.5, -1, -1], total: -1.5 },
+      { id: `51411144`, cls: `二會資1`, name: `黃玟妤`, dates: [`10/2`, `11/13`, `12/18`], entries: [0.5, -1, -1], total: -1.5 },
+      { id: `51411145`, cls: `二會資1`, name: `白香盈`, dates: [`12/18`], entries: [-1], total: -1 },
+      { id: `51411146`, cls: `二會資1`, name: `洪霈璇`, dates: [`11/13`, `12/18`], entries: [0.5, 1], total: 1.5 }
     ];
 
     const SEMESTER_WEEKS = [
@@ -1021,9 +1045,9 @@
       { date: `11/13`, status: `counted`, note: `已納入統計` },
       { date: `11/20`, status: `holiday`, note: `期中考` },
       { date: `11/27`, status: `counted`, note: `已納入統計` },
-      { date: `12/4`, status: `counted`, note: `本次統計截止` },
-      { date: `12/11`, status: `upcoming`, note: `尚未統計` },
-      { date: `12/18`, status: `upcoming`, note: `尚未統計` },
+      { date: `12/4`, status: `counted`, note: `已納入統計` },
+      { date: `12/11`, status: `counted`, note: `已納入統計` },
+      { date: `12/18`, status: `counted`, note: `本次統計截止` },
       { date: `12/25`, status: `upcoming`, note: `行憲紀念日放假` },
       { date: `1/1`, status: `upcoming`, note: `開國紀念日放假` },
       { date: `1/8`, status: `upcoming`, note: `尚未統計` },
@@ -1203,11 +1227,11 @@
 
       const count = student.entries.length;
       if (statusTag) {
-        statusTag.textContent = count > 0 ? `已核對截至 12/4` : `目前尚無加扣分紀錄`;
+        statusTag.textContent = count > 0 ? `已核對截至 12/18` : `目前尚無加扣分紀錄`;
         statusTag.className = count > 0 ? `tag-pill` : `tag-pill tag-neutral`;
       }
       if (captionEl) {
-        captionEl.textContent = `共 ${count} 次加扣分紀錄（統計區間 9/18–12/4）`;
+        captionEl.textContent = `共 ${count} 次加扣分紀錄（統計區間 9/18–12/18）`;
       }
 
       if (tfootCount) tfootCount.textContent = `共 ${count} 筆`;
@@ -1223,7 +1247,7 @@
       if (student.entries.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="3">截至 12/4 尚無加扣分紀錄（小計為 0 分）</td>
+            <td colspan="3">截至 12/18 尚無加扣分紀錄（小計為 0 分）</td>
           </tr>
         `;
         return;
@@ -1251,7 +1275,7 @@
       const detailText = s.entries.length > 0
         ? s.entries.map(function (v, idx) { return `${entryDate(s, idx)} ${formatSigned(v)}`; }).join(`、`)
         : `尚無加扣分紀錄`;
-      const text = `【化學 平時加扣分查詢】\n班級：${s.cls}\n學號：${s.id}\n姓名：${s.name}\n統計區間：9/18 至 12/4\n加扣分明細：${detailText}\n加扣分總小計：${formatScore(s.total)} 分`;
+      const text = `【化學 平時加扣分查詢】\n班級：${s.cls}\n學號：${s.id}\n姓名：${s.name}\n統計區間：9/18 至 12/18\n加扣分明細：${detailText}\n加扣分總小計：${formatScore(s.total)} 分`;
 
       const feedbackEl = document.getElementById(`action-feedback`);
       if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
@@ -1280,7 +1304,7 @@
       }
       lines.push(`${s.cls},${s.id},${s.name},總小計,,${formatScore(s.total)}`);
       const csvContent = `\uFEFF` + lines.join(`\n`);
-      const filename = `平時加扣分明細_${s.id}_1204.csv`;
+      const filename = `平時加扣分明細_${s.id}_1218.csv`;
 
       if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
         window.notebookAppApi.triggerFileDownload({
